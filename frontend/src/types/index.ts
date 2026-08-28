@@ -138,3 +138,32 @@ export interface SubjectItem {
   semester: number;
   credits: number;
 }
+
+export interface FacultyClassItem {
+  id: number;
+  faculty_id: number;
+  subject_id: number;
+  department: string;
+  semester: number;
+  section: string;
+  academic_year: string;
+  subject_code?: string;
+  subject_name?: string;
+  credits?: number;
+  total_students?: number;
+}
+
+export type AppView =
+  | 'overview'
+  | 'chat'
+  | 'marks'
+  | 'attendance'
+  | 'fees'
+  | 'timetable'
+  | 'subjects'
+  | 'faculty_classes'
+  | 'admin'
+  | 'profile';
+
+export type AIOrbState = 'idle' | 'input' | 'processing' | 'response' | 'error' | 'success';
+

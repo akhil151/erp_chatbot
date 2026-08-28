@@ -1,7 +1,8 @@
 import React from 'react';
 import { ChatMessage } from '../../types';
-import { Bot, User as UserIcon, Clock } from 'lucide-react';
+import { Bot, User as UserIcon, Clock, Sparkles } from 'lucide-react';
 import { DebugInspector } from './DebugInspector';
+import { StructuredDataCard } from './StructuredDataCard';
 
 interface MessageBubbleProps {
   message: ChatMessage;
@@ -20,22 +21,22 @@ const renderFormattedMarkdown = (text: string) => {
       const header = tableRows[0];
       const rows = tableRows.slice(1).filter(r => !r.every(c => c.trim().match(/^[:\- ]+$/)));
       elements.push(
-        <div key={key} className="overflow-x-auto my-2 rounded-lg border border-slate-700/60">
+        <div key={key} className="overflow-x-auto my-2.5 rounded-xl border border-cyber-border bg-cyber-950/60">
           <table className="min-w-full text-xs text-left">
-            <thead className="bg-slate-800/90 text-brand-300 font-semibold border-b border-slate-700">
+            <thead className="bg-cyber-900/90 text-sky-400 font-mono font-semibold border-b border-cyber-border">
               <tr>
                 {header.map((col, idx) => (
-                  <th key={idx} className="px-3 py-2 border-r border-slate-700/50 last:border-r-0">
+                  <th key={idx} className="px-3.5 py-2.5 border-r border-cyber-border/40 last:border-r-0 uppercase tracking-wider text-[11px]">
                     {parseInline(col.trim())}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-cyber-border/40">
               {rows.map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-slate-800/40 transition">
+                <tr key={rIdx} className="hover:bg-cyber-850/60 transition">
                   {row.map((cell, cIdx) => (
-                    <td key={cIdx} className="px-3 py-2 text-slate-200 border-r border-slate-800/50 last:border-r-0">
+                    <td key={cIdx} className="px-3.5 py-2.5 text-slate-200 border-r border-cyber-border/30 last:border-r-0 text-xs">
                       {parseInline(cell.trim())}
                     </td>
                   ))}
@@ -51,7 +52,6 @@ const renderFormattedMarkdown = (text: string) => {
   };
 
   const parseInline = (str: string): React.ReactNode => {
-    // Replace **bold** and `code`
     const parts: React.ReactNode[] = [];
     const regex = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g;
     let lastIndex = 0;
@@ -63,10 +63,10 @@ const renderFormattedMarkdown = (text: string) => {
       }
       const token = match[0];
       if (token.startsWith('**') && token.endsWith('**')) {
-        parts.push(<strong key={match.index} className="font-semibold text-white">{token.slice(2, -2)}</strong>);
+        parts.push(<strong key={match.index} className="font-bold text-white tracking-tight">{token.slice(2, -2)}</strong>);
       } else if (token.startsWith('`') && token.endsWith('`')) {
         parts.push(
-          <code key={match.index} className="px-1.5 py-0.5 rounded bg-slate-800 text-brand-300 font-mono text-[11px]">
+          <code key={match.index} className="px-1.5 py-0.5 rounded bg-cyber-950 border border-cyber-border text-sky-300 font-mono text-[11px]">
             {token.slice(1, -1)}
           </code>
         );
@@ -97,19 +97,20 @@ const renderFormattedMarkdown = (text: string) => {
 
       if (trimmed.startsWith('### ')) {
         elements.push(
-          <h3 key={idx} className="text-sm font-bold text-slate-100 mt-2 mb-1">
+          <h3 key={idx} className="text-sm font-bold text-white mt-3 mb-1.5 flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
             {parseInline(trimmed.replace('### ', ''))}
           </h3>
         );
       } else if (trimmed.startsWith('> ')) {
         elements.push(
-          <div key={idx} className="my-1.5 pl-3 py-1 border-l-2 border-brand-400 bg-brand-500/5 text-xs text-slate-300 rounded-r">
+          <div key={idx} className="my-2 pl-3.5 py-1.5 border-l-2 border-sky-400 bg-sky-500/10 text-xs text-slate-300 rounded-r-xl">
             {parseInline(trimmed.replace('> ', ''))}
           </div>
         );
       } else if (trimmed.startsWith('- ')) {
         elements.push(
-          <li key={idx} className="ml-4 text-xs text-slate-200 list-disc my-0.5">
+          <li key={idx} className="ml-4 text-xs text-slate-200 list-disc my-1 leading-relaxed">
             {parseInline(trimmed.replace('- ', ''))}
           </li>
         );
@@ -117,7 +118,7 @@ const renderFormattedMarkdown = (text: string) => {
         elements.push(<div key={idx} className="h-1.5" />);
       } else {
         elements.push(
-          <p key={idx} className="text-xs leading-relaxed text-slate-200">
+          <p key={idx} className="text-xs leading-relaxed text-slate-200 my-1">
             {parseInline(trimmed)}
           </p>
         );
@@ -140,59 +141,65 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message, onSelectS
   });
 
   return (
-    <div className={`flex gap-3 my-3.5 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}>
+    <div className={`flex gap-3 my-4 ${isUser ? 'flex-row-reverse' : 'flex-row'} animate-in fade-in slide-in-from-bottom-2 duration-200`}>
       {/* Avatar Icon */}
       <div
-        className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md ${
+        className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-glass ${
           isUser
-            ? 'bg-brand-600 text-white'
-            : 'bg-slate-800 border border-slate-700 text-brand-400'
+            ? 'bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-glow-cyan'
+            : 'bg-cyber-900 border border-cyber-border-active text-sky-400'
         }`}
       >
         {isUser ? <UserIcon className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
       </div>
 
       {/* Bubble Container */}
-      <div className={`max-w-2xl ${isUser ? 'items-end' : 'items-start'} flex flex-col`}>
+      <div className={`max-w-3xl ${isUser ? 'items-end' : 'items-start'} flex flex-col flex-1 min-w-0`}>
         <div
-          className={`p-3.5 rounded-2xl shadow-lg border text-sm ${
+          className={`p-4 rounded-2xl shadow-glass border text-sm relative ${
             isUser
-              ? 'bg-brand-600 border-brand-500 text-white rounded-tr-none'
-              : 'bg-slate-900/90 border-slate-800 text-slate-100 rounded-tl-none markdown-content'
+              ? 'bg-gradient-to-r from-sky-600 to-indigo-700 border-sky-400/40 text-white rounded-tr-none'
+              : 'bg-cyber-900/90 backdrop-blur-xl border-cyber-border text-slate-100 rounded-tl-none markdown-content w-full'
           }`}
         >
           {isUser ? (
-            <p className="text-xs leading-relaxed whitespace-pre-wrap">{message.content}</p>
+            <p className="text-xs sm:text-sm leading-relaxed whitespace-pre-wrap font-medium">{message.content}</p>
           ) : (
-            <div className="space-y-1">{renderFormattedMarkdown(message.content)}</div>
+            <div className="space-y-1">
+              {renderFormattedMarkdown(message.content)}
+              {message.structured_data && (
+                <StructuredDataCard data={message.structured_data} intent={message.intent} />
+              )}
+            </div>
           )}
         </div>
 
-        {/* Debug Info Inspector for Assistant Responses */}
+        {/* Telemetry Debug Inspector */}
         {!isUser && message.debug && (
           <div className="w-full">
             <DebugInspector debug={message.debug} />
           </div>
         )}
 
-        {/* Suggested Followup Chips */}
+        {/* Suggested Followup Action Chips */}
         {!isUser && message.suggested_followups && message.suggested_followups.length > 0 && onSelectSuggestion && (
-          <div className="flex flex-wrap gap-1.5 mt-2">
+          <div className="flex flex-wrap gap-1.5 mt-2.5">
             {message.suggested_followups.map((q, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => onSelectSuggestion(q)}
-                className="px-2.5 py-1 text-[11px] font-medium rounded-full bg-slate-800/90 hover:bg-brand-500/20 text-slate-300 hover:text-brand-300 border border-slate-700 hover:border-brand-500/40 transition flex items-center gap-1 shadow-sm"
+                className="px-3 py-1 text-[11px] font-medium rounded-full bg-cyber-900/90 hover:bg-sky-500/20 text-slate-300 hover:text-sky-300 border border-cyber-border hover:border-sky-500/40 transition flex items-center gap-1.5 shadow-sm group"
               >
-                <span>💡</span> {q}
+                <Sparkles className="w-3 h-3 text-amber-400 group-hover:rotate-12 transition-transform" />
+                <span>{q}</span>
               </button>
             ))}
           </div>
         )}
 
         {/* Timestamp */}
-        <div className="flex items-center gap-1 text-[10px] text-slate-500 mt-1 px-1">
+        <div className="flex items-center gap-1 text-[10px] text-slate-400 mt-1 px-1 font-mono">
           <Clock className="w-2.5 h-2.5" />
           <span>{timeFormatted}</span>
         </div>

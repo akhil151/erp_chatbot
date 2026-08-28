@@ -1,6 +1,6 @@
 import React from 'react';
 import { UserRole } from '../../types';
-import { Sparkles, ArrowRight, Award, Calendar, CreditCard, Clock, BookOpen, Users } from 'lucide-react';
+import { Sparkles, ArrowRight, Award, Calendar, CreditCard, Clock, BookOpen, Users, ShieldCheck } from 'lucide-react';
 
 interface SuggestedQuestionsProps {
   role: UserRole;
@@ -14,7 +14,7 @@ export const SuggestedQuestions: React.FC<SuggestedQuestionsProps> = ({ role, on
         return [
           {
             icon: Award,
-            title: 'Examination Marks',
+            title: 'Assessment Marks',
             query: 'What did I score in Physics CIA 2?',
             badge: 'Physics CIA 2',
             color: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
@@ -23,14 +23,14 @@ export const SuggestedQuestions: React.FC<SuggestedQuestionsProps> = ({ role, on
             icon: Calendar,
             title: 'Attendance Check',
             query: 'What is my attendance percentage?',
-            badge: 'Overall & Subjects',
+            badge: 'Eligibility Threshold',
             color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
           },
           {
             icon: CreditCard,
-            title: 'Fee Dues & Balance',
+            title: 'Fee Dues & Ledger',
             query: 'Show my pending fees',
-            badge: 'Fall 2025 Due',
+            badge: 'Balance Dues',
             color: 'text-rose-400 bg-rose-500/10 border-rose-500/30',
           },
           {
@@ -45,7 +45,7 @@ export const SuggestedQuestions: React.FC<SuggestedQuestionsProps> = ({ role, on
         return [
           {
             icon: BookOpen,
-            title: 'Teaching Allocations',
+            title: 'Assigned Batches',
             query: 'Show my assigned classes',
             badge: 'Courses & Batches',
             color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30',
@@ -89,9 +89,9 @@ export const SuggestedQuestions: React.FC<SuggestedQuestionsProps> = ({ role, on
             color: 'text-sky-400 bg-sky-500/10 border-sky-500/30',
           },
           {
-            icon: Users,
-            title: 'System Access',
-            query: 'Show my admin profile',
+            icon: ShieldCheck,
+            title: 'System Access & Audits',
+            query: 'Show system audit stats',
             badge: 'Audit & RBAC',
             color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
           },
@@ -103,9 +103,9 @@ export const SuggestedQuestions: React.FC<SuggestedQuestionsProps> = ({ role, on
 
   return (
     <div className="my-6 max-w-2xl mx-auto">
-      <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-400 mb-3 uppercase tracking-wider">
-        <Sparkles className="w-3.5 h-3.5 text-brand-400" />
-        <span>Suggested Queries for your Role</span>
+      <div className="flex items-center justify-center gap-1.5 text-xs font-mono font-semibold text-slate-400 mb-3 uppercase tracking-wider">
+        <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+        <span>Suggested AI Telemetry Queries</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -116,22 +116,22 @@ export const SuggestedQuestions: React.FC<SuggestedQuestionsProps> = ({ role, on
               key={idx}
               type="button"
               onClick={() => onSelect(item.query)}
-              className="p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-left transition flex items-center justify-between group shadow-sm"
+              className="p-3.5 rounded-2xl bg-cyber-900/80 hover:bg-cyber-850 border border-cyber-border hover:border-sky-500/40 text-left transition flex items-center justify-between group shadow-sm"
             >
               <div className="flex items-center gap-3">
-                <div className={`p-2 rounded-lg border ${item.color}`}>
+                <div className={`p-2 rounded-xl border flex-shrink-0 ${item.color}`}>
                   <Icon className="w-4 h-4" />
                 </div>
-                <div>
-                  <div className="text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition">
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-slate-200 group-hover:text-sky-300 transition truncate">
                     {item.title}
                   </div>
-                  <div className="text-[11px] text-slate-400 font-mono line-clamp-1">
+                  <div className="text-[11px] text-slate-400 font-mono truncate">
                     "{item.query}"
                   </div>
                 </div>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-brand-400 group-hover:translate-x-0.5 transition flex-shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-400 group-hover:translate-x-1 transition flex-shrink-0 ml-2" />
             </button>
           );
         })}
